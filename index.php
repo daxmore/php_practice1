@@ -1,106 +1,142 @@
-<?php
-// Initialize the session
-session_start();
-
-// Check if the user is logged in, if not then redirect him to login page
-if (!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true) {
-    header("location: login.php");
-    exit;
-}
-
-// Include config file
-require_once "config.php";
-?>
+<?php session_start(); ?>
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
-    <title>Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to Our Application</title>
+    <!-- Bootstrap CSS -->
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Font Awesome -->
     <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
-    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
-    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
     <style>
-        .wrapper {
-            width: 600px;
-            margin: 0 auto;
+        body {
+            background-color: #0f172a;
+            color: #fff;
+            overflow-x: hidden;
         }
-
-        table tr td:last-child {
-            width: 120px;
+        .nav-container-wrapper {
+            background-color: rgba(15, 23, 42, 0.5);
+            backdrop-filter: blur(10px);
+            filter: url('#gooey-nav-filter');
+        }
+        .nav-container {
+            position: relative;
+        }
+        .gooey-blob {
+            position: absolute;
+            background-color: #4f46e5;
+            border-radius: 9999px;
+            z-index: -1;
+            top: 0;
+            left: 0;
+        }
+        .nav-item.nav-link {
+            position: relative;
+            z-index: 1;
+            transition: color 0.3s;
+        }
+        .jumbotron {
+            background-color: transparent;
         }
     </style>
-    <script>
-        $(document).ready(function () {
-            $('[data-toggle="tooltip"]').tooltip();
-        });
-    </script>
 </head>
+<body class="text-white">
 
-<body>
-    <div class="wrapper">
-        <div class="container-fluid">
-            <div class="row">
-                <div class="col-md-12">
-                    <h1 class="my-5">Hi, <b><?php echo htmlspecialchars($_SESSION["username"]); ?></b>. Welcome to your
-                        dashboard.</h1>
-                    <p>
-                        <a href="logout.php" class="btn btn-danger">Sign Out of Your Account</a>
-                    </p>
-                    <div class="mt-5 mb-3 clearfix">
-                        <h2 class="pull-left">Products</h2>
-                        <a href="create.php" class="btn btn-success pull-right"><i class="fa fa-plus"></i> Add New
-                            Product</a>
-                    </div>
-                    <?php
-                    // Attempt select query execution
-                    $sql = "SELECT * FROM products";
-                    if ($result = mysqli_query($link, $sql)) {
-                        if (mysqli_num_rows($result) > 0) {
-                            echo '<table class="table table-bordered table-striped">';
-                            echo "<thead>";
-                            echo "<tr>";
-                            echo "<th>#</th>";
-                            echo "<th>Name</th>";
-                            echo "<th>Description</th>";
-                            echo "<th>Price</th>";
-                            echo "<th>Action</th>";
-                            echo "</tr>";
-                            echo "</thead>";
-                            echo "<tbody>";
-                            while ($row = mysqli_fetch_array($result)) {
-                                echo "<tr>";
-                                echo "<td>" . $row['id'] . "</td>";
-                                echo "<td>" . $row['name'] . "</td>";
-                                echo "<td>" . $row['description'] . "</td>";
-                                echo "<td>" . $row['price'] . "</td>";
-                                echo "<td>";
-                                echo '<a href="read.php?id=' . $row['id'] . '" class="mr-3" title="View Record" data-toggle="tooltip"><span class="fa fa-eye"></span></a>';
-                                echo '<a href="update.php?id=' . $row['id'] . '" class="mr-3" title="Update Record" data-toggle="tooltip"><span class="fa fa-pencil"></span></a>';
-                                echo '<a href="delete.php?id=' . $row['id'] . '" title="Delete Record" data-toggle="tooltip"><span class="fa fa-trash"></span></a>';
-                                echo "</td>";
-                                echo "</tr>";
-                            }
-                            echo "</tbody>";
-                            echo "</table>";
-                            // Free result set
-                            mysqli_free_result($result);
-                        } else {
-                            echo '<div class="alert alert-danger"><em>No records were found.</em></div>';
-                        }
-                    } else {
-                        echo "Oops! Something went wrong. Please try again later.";
-                    }
+    <svg class="position-absolute" style="width:0; height:0;">
+        <defs>
+            <filter id="gooey-nav-filter">
+                <feGaussianBlur in="SourceGraphic" stdDeviation="8" result="blur" />
+                <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -7" result="goo" />
+                <feBlend in="SourceGraphic" in2="goo" />
+            </filter>
+        </defs>
+    </svg>
 
-                    // Close connection
-                    mysqli_close($link);
-                    ?>
+    <div class="fixed-top nav-container-wrapper">
+        <div class="container nav-container d-flex justify-content-center py-2">
+            <div class="gooey-blob"></div>
+            <nav class="navbar navbar-expand">
+                <div class="navbar-nav">
+                    <a href="index.php" class="nav-item nav-link mx-2 px-3 py-2 click-spark-button">Home</a>
+                    <?php if (isset($_SESSION["loggedin"]) && $_SESSION["loggedin"] === true): ?>
+                        <a href="logout.php" class="nav-item nav-link mx-2 px-3 py-2 click-spark-button">Logout</a>
+                        <a href="read.php" class="nav-item nav-link mx-2 px-3 py-2 click-spark-button">Dashboard</a>
+                    <?php else: ?>
+                        <a href="register.php" class="nav-item nav-link mx-2 px-3 py-2 click-spark-button">Register</a>
+                        <a href="login.php" class="nav-item nav-link mx-2 px-3 py-2 click-spark-button">Login</a>
+                    <?php endif; ?>
                 </div>
-            </div>
+            </nav>
         </div>
     </div>
-</body>
 
+    <main class="container-fluid p-0">
+        <canvas id="threading-background" class="position-absolute" style="top:0; left:0; width:100%; height:100%; z-index: -1;"></canvas>
+
+        <div class="jumbotron text-center d-flex flex-column align-items-center justify-content-center" style="height: 100vh; margin-bottom: 0;">
+            <h1 id="pressure-text" class="display-2 font-weight-bold" style="user-select: none;">
+                <span>S</span><span>t</span><span>u</span><span>n</span><span>n</span><span>i</span><span>n</span><span>g</span>
+            </h1>
+            <p class="lead" style="color: #94a3b8;">
+                <?php if (isset($_SESSION["loggedin"]) && $_SESSION["loggedin"] === true): ?>
+                    Welcome back, <b><?php echo htmlspecialchars($_SESSION["username"]); ?></b>!
+                <?php else: ?>
+                    Experience a new dimension of web interaction with our cutting-edge design.
+                <?php endif; ?>
+            </p>
+            <a href="<?php echo (isset($_SESSION["loggedin"]) && $_SESSION["loggedin"] === true) ? 'read.php' : 'register.php'; ?>" class="btn btn-primary btn-lg mt-3 click-spark-button">
+                <?php echo (isset($_SESSION["loggedin"]) && $_SESSION["loggedin"] === true) ? 'Go to Dashboard' : 'Get Started'; ?>
+            </a>
+        </div>
+
+        <?php
+        if (isset($_SESSION["loggedin"]) && $_SESSION["loggedin"] === true) {
+            require_once "config.php";
+            $sql = "SELECT * FROM products ORDER BY created_at DESC LIMIT 3";
+            if ($result = mysqli_query($link, $sql)) {
+                if (mysqli_num_rows($result) > 0) {
+                    echo '<div class="container my-5">';
+                    echo '<h2 class="text-center mb-4">Recent Products</h2>';
+                    echo '<div class="row">';
+                    while ($row = mysqli_fetch_array($result)) {
+                        echo '<div class="col-md-4">';
+                        echo '<div class="card text-white mb-4" style="background-color: #1e293b;">';
+                        echo '<div class="card-body">';
+                        echo '<h5 class="card-title">' . htmlspecialchars($row['name']) . '</h5>';
+                        echo '<p class="card-text text-muted">' . htmlspecialchars($row['description']) . '</p>';
+                        echo '<p class="card-text font-weight-bold">$' . htmlspecialchars($row['price']) . '</p>';
+                        echo '</div>';
+                        echo '<div class="card-footer dock d-flex justify-content-center align-items-center" style="height: 4rem;">';
+                        echo '<a href="read.php?id=' . $row['id'] . '" class="dock-item btn btn-sm btn-light rounded-circle mx-1" style="width: 32px; height: 32px; line-height: 22px;" title="View"><i class="fa fa-eye"></i></a>';
+                        echo '<a href="update.php?id=' . $row['id'] . '" class="dock-item btn btn-sm btn-light rounded-circle mx-1" style="width: 32px; height: 32px; line-height: 22px;" title="Update"><i class="fa fa-pencil"></i></a>';
+                        echo '<a href="delete.php?id=' . $row['id'] . '" class="dock-item btn btn-sm btn-light rounded-circle mx-1" style="width: 32px; height: 32px; line-height: 22px;" title="Delete"><i class="fa fa-trash"></i></a>';
+                        echo '</div>';
+                        echo '</div>';
+                        echo '</div>';
+                    }
+                    echo '</div>';
+                    echo '</div>';
+                    mysqli_free_result($result);
+                }
+            }
+            mysqli_close($link);
+        }
+        ?>
+    </main>
+
+    <div id="dock-container" class="fixed-bottom d-flex justify-content-center mb-4">
+        <div class="dock d-flex align-items-end" style="height: 5rem;">
+        </div>
+    </div>
+
+    <div id="ribbons-follower" class="position-fixed" style="top:0; left:0; width:100%; height:100%; pointer-events:none; z-index: 9999;"></div>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <script src="js/script.js"></script>
+</body>
 </html>

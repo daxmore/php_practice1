@@ -1,0 +1,49 @@
+#pressure-text span {
+    display: inline-block;
+    transition: transform 0.1s ease-out;
+}
+
+.spark {
+    position: fixed;
+    background: #fb7185; /* Rose 400 */
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    animation: spark-animation 0.7s ease-out forwards;
+}
+
+@keyframes spark-animation {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(0) translate(var(--tx), var(--ty));
+        opacity: 0;
+    }
+}
+
+.ribbon {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998; /* Below sparks */
+    opacity: 0.7;
+    transition: transform 1s cubic-bezier(0.19, 1, 0.22, 1), opacity 1s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+/* Gooey Nav */
+.nav-container {
+    filter: url('#gooey-nav-filter');
+}
+
+.gooey-blob {
+    transition: all 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+}
+
+/* Dock Effect */
+.dock-item {
+    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
