@@ -1,13 +1,4 @@
 <?php
-// Initialize the session
-session_start();
-
-// Check if the user is logged in, if not then redirect him to login page
-if (!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true) {
-    header("location: login.php");
-    exit;
-}
-
 // Check existence of id parameter before processing further
 if (isset($_GET["id"]) && !empty(trim($_GET["id"]))) {
     // Include config file
@@ -57,46 +48,21 @@ if (isset($_GET["id"]) && !empty(trim($_GET["id"]))) {
     header("location: error.php");
     exit();
 }
+
+require_once "header.php";
 ?>
 
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <title>View Record</title>
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
-    <style>
-        .wrapper {
-            width: 600px;
-            margin: 0 auto;
-        }
-    </style>
-</head>
-
-<body>
-    <div class="wrapper">
-        <div class="container-fluid">
-            <div class="row">
-                <div class="col-md-12">
-                    <h1 class="mt-5 mb-3">View Record</h1>
-                    <div class="form-group">
-                        <label>Name</label>
-                        <p><b><?php echo $row["name"]; ?></b></p>
-                    </div>
-                    <div class="form-group">
-                        <label>Description</label>
-                        <p><b><?php echo $row["description"]; ?></b></p>
-                    </div>
-                    <div class="form-group">
-                        <label>Price</label>
-                        <p><b><?php echo $row["price"]; ?></b></p>
-                    </div>
-                    <p><a href="index.php" class="btn btn-primary">Back</a></p>
-                </div>
-            </div>
-        </div>
+<div class="wrapper" style="background-color: rgba(30, 41, 59, 0.7); backdrop-filter: blur(5px); border-radius: 1rem; padding: 2rem; border: 1px solid rgba(255,255,255,0.1);">
+    <h1 class="mt-5 mb-3"><?php echo $name; ?></h1>
+    <div class="form-group">
+        <label>Description</label>
+        <p class="form-control-static bg-dark p-3 rounded"><?php echo $description; ?></p>
     </div>
-</body>
+    <div class="form-group">
+        <label>Price</label>
+        <p class="form-control-static bg-dark p-3 rounded">$<?php echo $price; ?></p>
+    </div>
+    <p><a href="products.php" class="btn btn-primary click-spark-button">Back to Products</a></p>
+</div>
 
-</html>
+<?php require_once 'footer.php'; ?>

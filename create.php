@@ -1,13 +1,4 @@
 <?php
-// Initialize the session
-session_start();
-
-// Check if the user is logged in, if not then redirect him to login page
-if (!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true) {
-    header("location: login.php");
-    exit;
-}
-
 // Include config file
 require_once "config.php";
 
@@ -60,7 +51,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             // Attempt to execute the prepared statement
             if (mysqli_stmt_execute($stmt)) {
                 // Records created successfully. Redirect to landing page
-                header("location: index.php");
+                header("location: products.php");
                 exit();
             } else {
                 echo "Oops! Something went wrong. Please try again later.";
@@ -74,58 +65,38 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     // Close connection
     mysqli_close($link);
 }
+
+require_once "header.php";
+
+// Check if the user is logged in, if not then redirect him to login page
+if (!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true) {
+    header("location: login.php");
+    exit;
+}
 ?>
 
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <title>Create Record</title>
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
-    <style>
-        .wrapper {
-            width: 600px;
-            margin: 0 auto;
-        }
-    </style>
-</head>
-
-<body>
-    <div class="wrapper">
-        <div class="container-fluid">
-            <div class="row">
-                <div class="col-md-12">
-                    <h2 class="mt-5">Create Product</h2>
-                    <p>Please fill this form and submit to add a product to the database.</p>
-                    <form action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>" method="post">
-                        <div class="form-group">
-                            <label>Name</label>
-                            <input type="text" name="name"
-                                class="form-control <?php echo (!empty($name_err)) ? 'is-invalid' : ''; ?>"
-                                value="<?php echo $name; ?>">
-                            <span class="invalid-feedback"><?php echo $name_err; ?></span>
-                        </div>
-                        <div class="form-group">
-                            <label>Description</label>
-                            <textarea name="description"
-                                class="form-control <?php echo (!empty($description_err)) ? 'is-invalid' : ''; ?>"><?php echo $description; ?></textarea>
-                            <span class="invalid-feedback"><?php echo $description_err; ?></span>
-                        </div>
-                        <div class="form-group">
-                            <label>Price</label>
-                            <input type="text" name="price"
-                                class="form-control <?php echo (!empty($price_err)) ? 'is-invalid' : ''; ?>"
-                                value="<?php echo $price; ?>">
-                            <span class="invalid-feedback"><?php echo $price_err; ?></span>
-                        </div>
-                        <input type="submit" class="btn btn-primary" value="Submit">
-                        <a href="index.php" class="btn btn-secondary ml-2">Cancel</a>
-                    </form>
-                </div>
-            </div>
+<div class="wrapper" style="background-color: rgba(30, 41, 59, 0.7); backdrop-filter: blur(5px); border-radius: 1rem; padding: 2rem; border: 1px solid rgba(255,255,255,0.1);">
+    <h2 class="mt-5">Create Product</h2>
+    <p class="text-muted">Please fill this form and submit to add a product to the database.</p>
+    <form action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>" method="post">
+        <div class="form-group">
+            <label>Name</label>
+            <input type="text" name="name" class="form-control bg-dark text-white <?php echo (!empty($name_err)) ? 'is-invalid' : ''; ?>" value="<?php echo $name; ?>">
+            <span class="invalid-feedback"><?php echo $name_err; ?></span>
         </div>
-    </div>
-</body>
+        <div class="form-group">
+            <label>Description</label>
+            <textarea name="description" class="form-control bg-dark text-white <?php echo (!empty($description_err)) ? 'is-invalid' : ''; ?>"><?php echo $description; ?></textarea>
+            <span class="invalid-feedback"><?php echo $description_err; ?></span>
+        </div>
+        <div class="form-group">
+            <label>Price</label>
+            <input type="text" name="price" class="form-control bg-dark text-white <?php echo (!empty($price_err)) ? 'is-invalid' : ''; ?>" value="<?php echo $price; ?>">
+            <span class="invalid-feedback"><?php echo $price_err; ?></span>
+        </div>
+        <input type="submit" class="btn btn-primary click-spark-button" value="Submit">
+        <a href="products.php" class="btn btn-secondary ml-2">Cancel</a>
+    </form>
+</div>
 
-</html>
+<?php require_once 'footer.php'; ?>
