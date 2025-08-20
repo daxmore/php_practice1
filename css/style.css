@@ -47,3 +47,26 @@
 .dock-item {
     transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
+
+/* 3D Card Flip Effect */
+.flip-card-container {
+    perspective: 1000px;
+}
+
+.flip-card {
+    transition: transform 0.8s;
+    transform-style: preserve-3d;
+}
+
+.flip-card-container:hover .flip-card {
+    transform: rotateY(180deg);
+}
+
+.flip-card-front, .flip-card-back {
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+}
+
+.flip-card-back {
+    transform: rotateY(180deg);
+}

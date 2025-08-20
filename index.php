@@ -17,13 +17,9 @@
             color: #fff;
             overflow-x: hidden;
         }
-        .nav-container-wrapper {
-            background-color: rgba(15, 23, 42, 0.5);
-            backdrop-filter: blur(10px);
-            filter: url('#gooey-nav-filter');
-        }
         .nav-container {
             position: relative;
+            filter: url('#gooey-nav-filter');
         }
         .gooey-blob {
             position: absolute;
@@ -55,23 +51,19 @@
         </defs>
     </svg>
 
-    <div class="fixed-top nav-container-wrapper">
-        <div class="container nav-container d-flex justify-content-center py-2">
+    <nav class="fixed-top navbar navbar-expand justify-content-center py-2" style="background-color: rgba(15, 23, 42, 0.5); backdrop-filter: blur(10px);">
+        <div class="nav-container d-flex position-relative">
             <div class="gooey-blob"></div>
-            <nav class="navbar navbar-expand">
-                <div class="navbar-nav">
-                    <a href="index.php" class="nav-item nav-link mx-2 px-3 py-2 click-spark-button">Home</a>
-                    <?php if (isset($_SESSION["loggedin"]) && $_SESSION["loggedin"] === true): ?>
-                        <a href="logout.php" class="nav-item nav-link mx-2 px-3 py-2 click-spark-button">Logout</a>
-                        <a href="read.php" class="nav-item nav-link mx-2 px-3 py-2 click-spark-button">Dashboard</a>
-                    <?php else: ?>
-                        <a href="register.php" class="nav-item nav-link mx-2 px-3 py-2 click-spark-button">Register</a>
-                        <a href="login.php" class="nav-item nav-link mx-2 px-3 py-2 click-spark-button">Login</a>
-                    <?php endif; ?>
-                </div>
-            </nav>
+            <a href="index.php" class="nav-item nav-link mx-2 px-3 py-2 click-spark-button">Home</a>
+            <?php if (isset($_SESSION["loggedin"]) && $_SESSION["loggedin"] === true): ?>
+                <a href="logout.php" class="nav-item nav-link mx-2 px-3 py-2 click-spark-button">Logout</a>
+                <a href="read.php" class="nav-item nav-link mx-2 px-3 py-2 click-spark-button">Dashboard</a>
+            <?php else: ?>
+                <a href="register.php" class="nav-item nav-link mx-2 px-3 py-2 click-spark-button">Register</a>
+                <a href="login.php" class="nav-item nav-link mx-2 px-3 py-2 click-spark-button">Login</a>
+            <?php endif; ?>
         </div>
-    </div>
+    </nav>
 
     <main class="container-fluid p-0">
         <canvas id="threading-background" class="position-absolute" style="top:0; left:0; width:100%; height:100%; z-index: -1;"></canvas>
@@ -102,18 +94,28 @@
                     echo '<h2 class="text-center mb-4">Recent Products</h2>';
                     echo '<div class="row">';
                     while ($row = mysqli_fetch_array($result)) {
-                        echo '<div class="col-md-4">';
-                        echo '<div class="card text-white mb-4" style="background-color: #1e293b;">';
-                        echo '<div class="card-body">';
+                        echo '<div class="col-md-4 flip-card-container">';
+                        echo '<div class="card text-white mb-4 flip-card" style="background-color: transparent; border: none;">';
+
+                        // Card Front
+                        echo '<div class="flip-card-front position-absolute w-100 h-100" style="background-color: #1e293b; border-radius: .25rem;">';
+                        echo '<div class="card-body d-flex flex-column justify-content-center align-items-center">';
                         echo '<h5 class="card-title">' . htmlspecialchars($row['name']) . '</h5>';
-                        echo '<p class="card-text text-muted">' . htmlspecialchars($row['description']) . '</p>';
                         echo '<p class="card-text font-weight-bold">$' . htmlspecialchars($row['price']) . '</p>';
+                        echo '<p class="card-text text-muted">Hover for actions</p>';
                         echo '</div>';
-                        echo '<div class="card-footer dock d-flex justify-content-center align-items-center" style="height: 4rem;">';
-                        echo '<a href="read.php?id=' . $row['id'] . '" class="dock-item btn btn-sm btn-light rounded-circle mx-1" style="width: 32px; height: 32px; line-height: 22px;" title="View"><i class="fa fa-eye"></i></a>';
-                        echo '<a href="update.php?id=' . $row['id'] . '" class="dock-item btn btn-sm btn-light rounded-circle mx-1" style="width: 32px; height: 32px; line-height: 22px;" title="Update"><i class="fa fa-pencil"></i></a>';
-                        echo '<a href="delete.php?id=' . $row['id'] . '" class="dock-item btn btn-sm btn-light rounded-circle mx-1" style="width: 32px; height: 32px; line-height: 22px;" title="Delete"><i class="fa fa-trash"></i></a>';
                         echo '</div>';
+
+                        // Card Back
+                        echo '<div class="flip-card-back position-absolute w-100 h-100 d-flex flex-column justify-content-center align-items-center" style="background-color: #334155; border-radius: .25rem;">';
+                        echo '<h6>' . htmlspecialchars($row['name']) . '</h6>';
+                        echo '<div class="dock d-flex justify-content-center align-items-center mt-3" style="height: 4rem;">';
+                        echo '<a href="read.php?id=' . $row['id'] . '" class="dock-item btn btn-sm btn-light rounded-circle mx-1" style="width: 38px; height: 38px; line-height: 28px;" title="View"><i class="fa fa-eye"></i></a>';
+                        echo '<a href="update.php?id=' . $row['id'] . '" class="dock-item btn btn-sm btn-light rounded-circle mx-1" style="width: 38px; height: 38px; line-height: 28px;" title="Update"><i class="fa fa-pencil"></i></a>';
+                        echo '<a href="delete.php?id=' . $row['id'] . '" class="dock-item btn btn-sm btn-light rounded-circle mx-1" style="width: 38px; height: 38px; line-height: 28px;" title="Delete"><i class="fa fa-trash"></i></a>';
+                        echo '</div>';
+                        echo '</div>';
+
                         echo '</div>';
                         echo '</div>';
                     }
